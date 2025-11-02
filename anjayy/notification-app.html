@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifikasi Custom</title>
+    <link rel="icon" type="image/jpeg" href="images (3).jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .status {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .status.granted {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status.denied {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status.default {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .icon-preview {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .icon-preview img {
+            width: 64px;
+            height: 64px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .notification-preview {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .notification-preview h3 {
+            color: #333;
+            font-size: 14px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .mobile-notification {
+            background: #2d2d2d;
+            border-radius: 12px;
+            padding: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+            max-width: 100%;
+            position: relative;
+            margin-top: 10px;
+        }
+
+        .notification-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .notification-header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .notification-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+            background: #fff;
+        }
+
+        .notification-app-info {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex: 1;
+        }
+
+        .notification-app-name {
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .notification-time {
+            color: #ffffff;
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        .notification-dot {
+            width: 3px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .notification-caret {
+            color: #ffffff;
+            font-size: 16px;
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+        .notification-content {
+            margin-left: 50px;
+        }
+
+        .notification-title {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            line-height: 1.3;
+        }
+
+        .notification-message {
+            color: #ffffff;
+            font-size: 14px;
+            line-height: 1.4;
+            opacity: 0.95;
+        }
+
+        .tips {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 13px;
+        }
+
+        .tips h4 {
+            color: #1976D2;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .tips ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #555;
+        }
+
+        .tips li {
+            margin-bottom: 5px;
+        }
+
+        .system-check {
+            background: #f0f9ff;
+            border: 2px solid #0ea5e9;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .system-check h4 {
+            color: #0369a1;
+            margin-bottom: 10px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+            font-size: 13px;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 12px;
+        }
+
+        .check-icon.ok {
+            background: #10b981;
+            color: white;
+        }
+
+        .check-icon.fail {
+            background: #ef4444;
+            color: white;
+        }
+
+        .check-icon.warn {
+            background: #f59e0b;
+            color: white;
+        }
+
+        .test-notification-btn {
+            background: #10b981;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        .test-notification-btn:hover {
+            background: #059669;
+            transform: translateY(-1px);
+        }
+
+        .test-notification-btn:disabled {
+            background: #9ca3af;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔔 Notifikasi Custom</h1>
+        <p class="subtitle">Kirim notifikasi dengan pesan kustom ke perangkat Anda</p>
+
+        <div class="system-check">
+            <h4>🔍 Pengecekan Sistem</h4>
+            <div id="systemChecks"></div>
+            <button id="testNotificationBtn" class="test-notification-btn" style="display: none;">
+                ✅ Test Notifikasi Sekarang (Klik untuk verifikasi)
+            </button>
+        </div>
+
+        <div id="status" class="status default">
+            Status: Belum meminta izin
+        </div>
+
+        <div class="icon-preview">
+            <img src="images (3).jpg" alt="Notification Icon" id="iconPreview">
+        </div>
+
+        <button id="requestBtn" class="btn btn-primary">
+            Minta Izin Notifikasi
+        </button>
+
+        <div id="notificationForm" style="display: none;">
+            <div class="form-group">
+                <label for="appName">Nama Aplikasi:</label>
+                <input type="text" id="appName" placeholder="Masukkan nama aplikasi" value="Free Fire">
+            </div>
+
+            <div class="form-group">
+                <label for="title">Judul Notifikasi:</label>
+                <input type="text" id="title" placeholder="Masukkan judul notifikasi" value="Ace!">
+            </div>
+
+            <div class="form-group">
+                <label for="message">Pesan Notifikasi:</label>
+                <textarea id="message" placeholder="Masukkan pesan notifikasi">Sakral banget aim nya, lagi galau ya?</textarea>
+            </div>
+
+            <button id="sendBtn" class="btn btn-primary">
+                Kirim Notifikasi
+            </button>
+
+            <button id="testBtn" class="btn btn-secondary">
+                Kirim Notifikasi Test
+            </button>
+        </div>
+
+        <div class="notification-preview">
+            <h3>Preview Notifikasi:</h3>
+            <div class="mobile-notification">
+                <div class="notification-header">
+                    <div class="notification-header-left">
+                        <img src="images (3).jpg" alt="App Icon" class="notification-icon" id="previewIcon">
+                        <div class="notification-app-info">
+                            <span class="notification-app-name" id="previewAppName">Free Fire</span>
+                            <span class="notification-dot"></span>
+                            <span class="notification-time">sekarang</span>
+                        </div>
+                    </div>
+                    <span class="notification-caret">⌃</span>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title" id="previewTitle">Ace!</div>
+                    <div class="notification-message" id="previewMessage">Sakral banget aim nya, lagi galau ya?</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="tips" id="howItWorksSection" style="display: none;">
+            <h4>📖 Cara Kerja Aplikasi:</h4>
+            <div style="margin-top: 10px;">
+                <p style="margin-bottom: 10px; font-weight: 600;">Alur kerja aplikasi:</p>
+                <ol style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Pengecekan Sistem:</strong> Saat halaman dimuat, aplikasi otomatis mengecek:
+                        <ul style="margin-top: 5px;">
+                            <li>Browser mendukung Notification API</li>
+                            <li>File icon tersedia</li>
+                            <li>Status izin notifikasi</li>
+                            <li>Koneksi aman (HTTPS/localhost)</li>
+                        </ul>
+                    </li>
+                    <li><strong>Request Permission:</strong> User klik "Minta Izin Notifikasi" → Browser meminta izin → User pilih "Allow"</li>
+                    <li><strong>Membuat Notifikasi:</strong> User isi form (nama app, judul, pesan) → Preview update real-time</li>
+                    <li><strong>Mengirim Notifikasi:</strong> Klik "Kirim" → JavaScript membuat objek Notification → Browser menampilkan notifikasi sistem</li>
+                    <li><strong>Notifikasi Muncul:</strong> Sistem operasi menampilkan notifikasi di pojok layar dengan icon, judul, dan pesan</li>
+                </ol>
+                
+                <p style="margin-top: 15px; margin-bottom: 10px; font-weight: 600;">Teknologi yang digunakan:</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li><strong>Web Notification API:</strong> API standar browser untuk membuat notifikasi sistem</li>
+                    <li><strong>JavaScript:</strong> Menangani logika aplikasi dan interaksi user</li>
+                    <li><strong>HTML5:</strong> Struktur halaman web</li>
+                    <li><strong>CSS3:</strong> Styling dan tampilan visual</li>
+                </ul>
+
+                <p style="margin-top: 15px; margin-bottom: 10px; font-weight: 600;">Fitur-fitur:</p>
+                <ul style="margin-left: 20px; line-height: 1.8;">
+                    <li>✅ Preview notifikasi real-time (tampil saat mengetik)</li>
+                    <li>✅ Validasi sistem otomatis</li>
+                    <li>✅ Icon kustom dari gambar</li>
+                    <li>✅ Notifikasi auto-close setelah 7 detik</li>
+                    <li>✅ Vibrasi (jika device mendukung)</li>
+                    <li>✅ Click handler (notifikasi bisa diklik)</li>
+                </ul>
+            </div>
+            <button onclick="document.getElementById('howItWorksSection').style.display='none'; document.getElementById('showHowItWorks').style.display='block';" 
+                    style="margin-top: 10px; background: #6c757d; color: white; border: none; padding: 8px 15px; border-radius: 5px; cursor: pointer;">
+                Tutup Penjelasan
+            </button>
+        </div>
+
+        <button id="showHowItWorks" onclick="document.getElementById('howItWorksSection').style.display='block'; this.style.display='none';" 
+                style="width: 100%; margin-top: 15px; padding: 12px; background: #667eea; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+            📖 Lihat Penjelasan Cara Kerja
+        </button>
+
+        <div class="tips">
+            <h4>💡 Tips Penting:</h4>
+            <ul>
+                <li>Pastikan browser mendukung notifikasi (Chrome, Firefox, Edge, Safari)</li>
+                <li>File <code>images (3).jpg</code> harus ada di folder yang sama</li>
+                <li>Buka Developer Console (F12) untuk melihat pesan error jika notifikasi tidak muncul</li>
+                <li>Beberapa browser memerlukan HTTPS untuk notifikasi (localhost juga bisa)</li>
+                <li>Jika izin ditolak, reset di pengaturan browser</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        const statusDiv = document.getElementById('status');
+        const requestBtn = document.getElementById('requestBtn');
+        const notificationForm = document.getElementById('notificationForm');
+        const sendBtn = document.getElementById('sendBtn');
+        const testBtn = document.getElementById('testBtn');
+        const appNameInput = document.getElementById('appName');
+        const titleInput = document.getElementById('title');
+        const messageInput = document.getElementById('message');
+        const previewAppName = document.getElementById('previewAppName');
+        const previewTitle = document.getElementById('previewTitle');
+        const previewMessage = document.getElementById('previewMessage');
+        const systemChecks = document.getElementById('systemChecks');
+        const testNotificationBtn = document.getElementById('testNotificationBtn');
+
+        let notificationPermission = 'default';
+        let systemReady = false;
+
+        // System Check Function
+        function checkSystem() {
+            const checks = [];
+            
+            // Check 1: Browser Support
+            const browserSupport = 'Notification' in window;
+            checks.push({
+                name: 'Browser mendukung Notifikasi API',
+                status: browserSupport ? 'ok' : 'fail',
+                message: browserSupport ? '✓ Browser Anda mendukung notifikasi' : '✗ Browser tidak mendukung. Gunakan Chrome/Firefox/Edge'
+            });
+
+            // Check 2: Icon File
+            const iconExists = new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = 'images (3).jpg';
+            });
+
+            iconExists.then(exists => {
+                checks.push({
+                    name: 'File Icon ditemukan',
+                    status: exists ? 'ok' : 'warn',
+                    message: exists ? '✓ File images (3).jpg ditemukan' : '⚠ File icon tidak ditemukan (notifikasi tetap bisa berfungsi)'
+                });
+
+                // Check 3: Permission Status
+                if (browserSupport) {
+                    const permStatus = Notification.permission;
+                    checks.push({
+                        name: 'Status Izin Notifikasi',
+                        status: permStatus === 'granted' ? 'ok' : permStatus === 'denied' ? 'fail' : 'warn',
+                        message: permStatus === 'granted' ? '✓ Izin sudah diberikan' : 
+                                 permStatus === 'denied' ? '✗ Izin ditolak - Reset di pengaturan browser' :
+                                 '⚠ Belum meminta izin - Klik tombol di bawah'
+                    });
+                }
+
+                // Check 4: HTTPS/Localhost
+                const isSecure = window.location.protocol === 'https:' || 
+                               window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1';
+                checks.push({
+                    name: 'Koneksi aman (HTTPS/localhost)',
+                    status: isSecure ? 'ok' : 'warn',
+                    message: isSecure ? '✓ Menggunakan HTTPS atau localhost' : '⚠ Beberapa browser memerlukan HTTPS untuk notifikasi'
+                });
+
+                // Render checks
+                renderChecks(checks);
+            });
+        }
+
+        function renderChecks(checks) {
+            systemChecks.innerHTML = checks.map(check => `
+                <div class="check-item">
+                    <div class="check-icon ${check.status}">${check.status === 'ok' ? '✓' : check.status === 'fail' ? '✗' : '⚠'}</div>
+                    <span style="color: ${check.status === 'ok' ? '#059669' : check.status === 'fail' ? '#dc2626' : '#d97706'}">${check.message}</span>
+                </div>
+            `).join('');
+
+            // Show test button if all critical checks pass
+            const criticalOk = checks.every(c => c.status !== 'fail');
+            if (criticalOk && Notification.permission === 'granted') {
+                testNotificationBtn.style.display = 'block';
+                systemReady = true;
+            } else {
+                testNotificationBtn.style.display = 'none';
+                systemReady = false;
+            }
+        }
+
+        // Test notification button
+        testNotificationBtn.addEventListener('click', () => {
+            if (Notification.permission === 'granted') {
+                testNotificationBtn.disabled = true;
+                testNotificationBtn.textContent = 'Mengirim notifikasi test...';
+                
+                sendNotification('Sistem OK! ✅', 'Notifikasi berhasil berfungsi dengan baik! Aplikasi siap digunakan.', 'System Test');
+                
+                setTimeout(() => {
+                    testNotificationBtn.disabled = false;
+                    testNotificationBtn.textContent = '✅ Test Notifikasi Sekarang (Klik untuk verifikasi)';
+                }, 3000);
+            }
+        });
+
+        // Update preview saat input berubah
+        appNameInput.addEventListener('input', updatePreview);
+        titleInput.addEventListener('input', updatePreview);
+        messageInput.addEventListener('input', updatePreview);
+
+        function updatePreview() {
+            previewAppName.textContent = appNameInput.value || 'Nama Aplikasi';
+            previewTitle.textContent = titleInput.value || 'Judul Notifikasi';
+            previewMessage.textContent = messageInput.value || 'Pesan notifikasi akan muncul di sini';
+        }
+
+        // Jalankan pengecekan sistem saat halaman dimuat
+        checkSystem();
+
+        // Cek status permission saat halaman dimuat
+        if ('Notification' in window) {
+            notificationPermission = Notification.permission;
+            console.log('Notification API tersedia. Permission:', notificationPermission);
+            updateStatus();
+        } else {
+            statusDiv.className = 'status denied';
+            statusDiv.textContent = 'Status: Browser tidak mendukung notifikasi. Gunakan Chrome, Firefox, atau Edge.';
+            requestBtn.disabled = true;
+            console.error('Browser tidak mendukung Notification API');
+        }
+
+        function updateStatus() {
+            switch(notificationPermission) {
+                case 'granted':
+                    statusDiv.className = 'status granted';
+                    statusDiv.textContent = 'Status: Izin diberikan ✓';
+                    requestBtn.style.display = 'none';
+                    notificationForm.style.display = 'block';
+                    break;
+                case 'denied':
+                    statusDiv.className = 'status denied';
+                    statusDiv.textContent = 'Status: Izin ditolak ✗';
+                    requestBtn.disabled = true;
+                    requestBtn.textContent = 'Izin telah ditolak. Aktifkan di pengaturan browser.';
+                    break;
+                default:
+                    statusDiv.className = 'status default';
+                    statusDiv.textContent = 'Status: Belum meminta izin';
+                    requestBtn.disabled = false;
+            }
+        }
+
+        // Request permission
+        requestBtn.addEventListener('click', async () => {
+            try {
+                requestBtn.disabled = true;
+                requestBtn.textContent = 'Meminta izin...';
+                
+                // Gunakan callback style untuk kompatibilitas lebih baik
+                const permission = await Notification.requestPermission().catch(err => {
+                    console.error('Error requesting permission:', err);
+                    return 'denied';
+                });
+                
+                notificationPermission = permission;
+                console.log('Permission result:', permission);
+                updateStatus();
+                
+                if (permission === 'granted') {
+                    // Update system check
+                    checkSystem();
+                    
+                    // Test notifikasi langsung setelah izin diberikan
+                    setTimeout(() => {
+                        sendNotification('Selamat! 🎉', 'Izin notifikasi berhasil diberikan. Sistem siap digunakan!', 'Notifikasi App');
+                    }, 500);
+                }
+            } catch (error) {
+                console.error('Error requesting permission:', error);
+                statusDiv.className = 'status denied';
+                statusDiv.textContent = 'Error: Gagal meminta izin - ' + error.message;
+                requestBtn.disabled = false;
+                requestBtn.textContent = 'Minta Izin Notifikasi';
+            }
+        });
+
+        // Send custom notification
+        sendBtn.addEventListener('click', () => {
+            const appName = appNameInput.value || 'Notifikasi Custom';
+            const title = titleInput.value || 'Notifikasi Baru';
+            const message = messageInput.value || 'Pesan kosong';
+            sendNotification(title, message, appName);
+        });
+
+        // Send test notification
+        testBtn.addEventListener('click', () => {
+            sendNotification('Ace!', 'Sakral banget aim nya, lagi galau ya?', 'Free Fire');
+        });
+
+        function sendNotification(title, message, appName = 'Notifikasi Custom') {
+            // Cek permission lagi untuk memastikan
+            if (Notification.permission !== 'granted') {
+                alert('Silakan berikan izin notifikasi terlebih dahulu!\nKlik tombol "Minta Izin Notifikasi" di atas.');
+                return;
+            }
+
+            // Format notifikasi seperti mobile dengan app name di title
+            const notificationTitle = `${appName} - ${title}`;
+
+            // Get absolute path untuk icon
+            const iconPath = new URL('images (3).jpg', window.location.href).href;
+
+            const options = {
+                body: message,
+                icon: iconPath,
+                badge: iconPath,
+                tag: 'custom-notification-' + Date.now(), // Unique tag untuk setiap notifikasi
+                requireInteraction: false,
+                timestamp: Date.now()
+            };
+
+            // Tambahkan vibrate jika didukung (hanya mobile)
+            if ('vibrate' in navigator) {
+                try {
+                    navigator.vibrate([200, 100, 200]);
+                } catch (e) {
+                    console.log('Vibrate tidak didukung');
+                }
+            }
+
+            try {
+                console.log('Mengirim notifikasi:', notificationTitle, message);
+                console.log('Icon path:', iconPath);
+                
+                const notification = new Notification(notificationTitle, options);
+
+                // Success callback
+                notification.onclick = function() {
+                    console.log('Notifikasi diklik');
+                    window.focus();
+                    notification.close();
+                };
+
+                notification.onshow = function() {
+                    console.log('Notifikasi ditampilkan');
+                };
+
+                notification.onerror = function(error) {
+                    console.error('Error pada notifikasi:', error);
+                };
+
+                // Auto close setelah 7 detik
+                setTimeout(() => {
+                    if (notification) {
+                        notification.close();
+                    }
+                }, 7000);
+
+                // Feedback visual
+                sendBtn.textContent = 'Notifikasi Terkirim! ✓';
+                sendBtn.disabled = true;
+                setTimeout(() => {
+                    sendBtn.textContent = 'Kirim Notifikasi';
+                    sendBtn.disabled = false;
+                }, 2000);
+
+            } catch (error) {
+                console.error('Error sending notification:', error);
+                alert('Error: Gagal mengirim notifikasi.\n\n' + error.message + '\n\nPastikan:\n1. Izin notifikasi sudah diberikan\n2. Browser mendukung notifikasi\n3. File gambar ada di folder yang sama');
+                sendBtn.textContent = 'Error - Coba Lagi';
+                setTimeout(() => {
+                    sendBtn.textContent = 'Kirim Notifikasi';
+                }, 2000);
+            }
+        }
+
+        // Hapus service worker registration yang tidak perlu
+    </script>
+</body>
+</html>
